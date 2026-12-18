@@ -1,0 +1,35 @@
+name: Bug report
+description: Something doesn't work as expected
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what did you see?
+    validations:
+      required: true
+  - type: input
+    id: camera
+    attributes:
+      label: Camera model
+      placeholder: Sony a6300 (ILCE-6300)
+    validations:
+      required: true
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version
+      placeholder: macOS 15.2
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Laser Cure version
+      placeholder: 1.0.0
+  - type: textarea
+    id: extra
+    attributes:
+      label: Screenshots or extra details
+      description: A crop of the problem area helps a lot. Please avoid personal photos.

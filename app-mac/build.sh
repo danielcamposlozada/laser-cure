@@ -4,10 +4,11 @@ set -euo pipefail
 cd "$(dirname "$0")"
 VERSION="${VERSION:-1.0.0}"
 PY="${PYTHON:-python3}"
-swift build -c release --product LaserCure
+swift build -c release --product LaserCure --arch arm64 --arch x86_64
+BIN="$(swift build -c release --product LaserCure --arch arm64 --arch x86_64 --show-bin-path)/LaserCure"
 APP="dist/Laser Cure.app"
 rm -rf dist && mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources/mapas"
-cp .build/release/LaserCure "$APP/Contents/MacOS/LaserCure"
+cp "$BIN" "$APP/Contents/MacOS/LaserCure"
 cp ../mapas/*.lcmap "$APP/Contents/Resources/mapas/"
 # ícono
 if [ ! -f Recursos/AppIcon.icns ]; then

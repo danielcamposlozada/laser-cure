@@ -133,11 +133,16 @@ struct PreviewPane: View {
             if loading {
                 ProgressView("Revelando…").frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
-                HStack(spacing: 10) {
-                    pane("Antes", before, hint: "Sin copia del original")
-                    pane("Después", after, hint: "")
+                if before != nil {
+                    VStack(spacing: 10) {
+                        pane("Antes", before)
+                        pane("Después", after)
+                    }
+                    Text("Zona del sensor con el daño de láser, al 100%.").font(.caption).foregroundStyle(.secondary)
+                } else {
+                    pane("Corregida", after)
+                    Text("Para comparar con el antes, activá «Guardar originales».").font(.caption).foregroundStyle(.secondary)
                 }
-                Text("Zona del sensor con el daño de láser, al 100%.").font(.caption).foregroundStyle(.secondary)
             }
         }
         .padding()
@@ -152,14 +157,19 @@ struct PreviewPane: View {
         }
     }
 
-    func pane(_ title: String, _ img: NSImage?, hint: String) -> some View {
-        VStack(spacing: 4) {
-            Text(title).font(.subheadline.weight(.semibold))
+    func pane(_ title: String, _ img: NSImage?) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(title).font(.subheadline.weight(.semibold)).foregroundStyle(.secondary)
             ZStack {
-                RoundedRectangle(cornerRadius: 8).fill(Color.black.opacity(0.85))
-                if let img { Image(nsImage: img).resizable().interpolation(.high).scaledToFit() }
-                else { Text(hint).foregroundStyle(.secondary) }
+                RoundedRectangle(cornerRadius: 10).fill(Color.black.opacity(0.85))
+                if let img {
+                    Image(nsImage: img).resizable().interpolation(.high).scaledToFit()
+                        .clipShape(RoundedRectangle(cornerRadius: 10))
+                } else {
+                    Text("No se pudo revelar la foto").foregroundStyle(.secondary)
+                }
             }
+            .aspectRatio(900.0 / 560.0, contentMode: .fit)
         }
     }
 }
