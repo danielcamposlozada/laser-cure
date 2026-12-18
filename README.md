@@ -32,9 +32,12 @@
 
 ### Safe with your files
 - **Fixes the RAW itself.** It re-encodes only the damaged 16-pixel blocks, under 0.5% of the file. Every other byte stays identical.
-- **Keeps your originals** in an `Originales (con manchas)` folder next to each photo. You can turn this off.
+- **Keeps your originals** in an `Originals (with spots)` folder next to each photo. You can turn this off.
 - **Never fixes a photo twice.** It tags corrected files and also checks whether the spots are still there.
 - **Skips** photos from other cameras and unsupported files.
+
+### English and Spanish
+- The app follows your Mac's language.
 
 ### Real correction, no AI
 - The laser burned the **color filter** of those photosites, so they now collect light of every color and read 1.5 to 4 times too bright.
@@ -69,7 +72,7 @@ The app is not notarized by Apple, so macOS blocks it the first time:
 ## Usage
 
 1. Open Laser Cure.
-2. Drop photos or folders on the window, or click **Elegir fotos o carpeta…**.
+2. Drop photos or folders on the window, or click **Choose photos or folder…**.
 3. Wait for the green checkmarks. Click a photo to see the before and after.
 4. In Capture One, regenerate the preview if it still shows the spots.
 
@@ -104,7 +107,7 @@ python3 herramientas/exportar_mapa.py <MODEL> "$HOME/Library/Application Support
 No. Only the damaged photosites and their 16-pixel blocks are rewritten. The rest of the file is byte-for-byte identical.
 
 **Can I undo it?**
-Yes, as long as "Guardar originales" is on: your untouched files are in `Originales (con manchas)`.
+Yes, as long as **Keep originals** is on: your untouched files are in `Originals (with spots)`.
 
 **Does it fix JPEGs?**
 Not yet. It works on the RAW data, before demosaicing, which is where the defect can be measured exactly.
@@ -112,8 +115,8 @@ Not yet. It works on the RAW data, before demosaicing, which is where the defect
 **Will it fix my dead or hot pixels?**
 Only if they're in your camera's map. Laser Cure targets laser damage. For classic hot pixels, try your camera's pixel mapping first.
 
-**The interface is in Spanish.**
-Yes, for now. An English interface is planned.
+**Is it in my language?**
+The app is in English and Spanish. It follows the language of your Mac.
 
 **Why not just use a healing brush?**
 A healing brush clones nearby texture over the spot. Laser Cure removes the extra light and keeps what the sensor actually recorded under the spot.

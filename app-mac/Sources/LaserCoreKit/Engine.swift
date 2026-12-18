@@ -18,7 +18,7 @@ public struct SpotMap {
     public init(url: URL) throws {
         let d = try Data(contentsOf: url)
         guard d.count > 16, String(decoding: d.prefix(4), as: UTF8.self) == "LCM1" else {
-            throw NSError(domain: "LaserCure", code: 1, userInfo: [NSLocalizedDescriptionKey: "Mapa inválido"])
+            throw NSError(domain: "LaserCure", code: 1, userInfo: [NSLocalizedDescriptionKey: L("Invalid map", "Mapa inválido")])
         }
         var p = 4
         func u32() -> Int { defer { p += 4 }; return d.u32(p) }
@@ -94,9 +94,9 @@ public enum Outcome: Equatable {
     case fixed, alreadyFixed, skipped(String), failed(String)
     public var label: String {
         switch self {
-        case .fixed: return "Corregida"
-        case .alreadyFixed: return "Ya estaba corregida"
-        case .skipped(let m): return "Salteada: \(m)"
+        case .fixed: return L("Fixed", "Corregida")
+        case .alreadyFixed: return L("Already fixed", "Ya estaba corregida")
+        case .skipped(let m): return L("Skipped: \(m)", "Salteada: \(m)")
         case .failed(let m): return "Error: \(m)"
         }
     }
@@ -104,7 +104,9 @@ public enum Outcome: Equatable {
 
 public final class Engine {
     static let black = 512.0, white = 16383.0
-    public static let originalsFolder = "Originales (con manchas)"
+    public static let originalsFolder = L("Originals (with spots)", "Originales (con manchas)")
+    /// Both names, so folders made in either language are skipped and found.
+    public static let originalsFolderNames = ["Originales (con manchas)", "Originals (with spots)"]
     static let xattrName = "com.quitarmanchas.corregido"
 
     private var maps: [String: SpotMap?] = [:]
@@ -286,11 +288,11 @@ public final class Engine {
 
     public func process(_ url: URL, keepOriginal: Bool) -> Outcome {
         if Engine.isMarked(url) { return .alreadyFixed }
-        guard let d = try? Data(contentsOf: url) else { return .failed("no se pudo leer") }
+        guard let d = try? Data(contentsOf: url) else { return .failed(L("couldn't read the file", "no se pudo leer")) }
         let r: ARWInfo
         do { r = try ARW.parse(d) } catch { return .skipped(error.localizedDescription) }
-        guard let m = map(for: r.model) else { return .skipped("no hay mapa para la cámara \(r.model)") }
-        guard m.height == r.height, m.width == r.width else { return .skipped("tamaño de sensor distinto al del mapa") }
+        guard let m = map(for: r.model) else { return .skipped(L("no map for camera \(r.model)", "no hay mapa para la cámara \(r.model)")) }
+        guard m.height == r.height, m.width == r.width else { return .skipped(L("sensor size doesn't match the map", "tamaño de sensor distinto al del mapa")) }
         if !hasSpots(d, r, m) { Engine.mark(url); return .alreadyFixed }
         let fixed = correct(d, r, m)
         let fm = FileManager.default
@@ -327,7 +329,7 @@ public final class Engine {
                 guard let en = fm.enumerator(at: u, includingPropertiesForKeys: [.isDirectoryKey],
                                              options: [.skipsHiddenFiles]) else { continue }
                 for case let f as URL in en {
-                    if f.lastPathComponent == originalsFolder { en.skipDescendants(); continue }
+                    if Engine.originalsFolderNames.contains(f.lastPathComponent) { en.skipDescendants(); continue }
                     if f.pathExtension.lowercased() == "arw" { out.append(f) }
                 }
             } else if u.pathExtension.lowercased() == "arw" {

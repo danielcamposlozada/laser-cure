@@ -14,9 +14,9 @@ public enum ARWError: LocalizedError {
     case notTIFF, notCompressedSony, truncated
     public var errorDescription: String? {
         switch self {
-        case .notTIFF: return "No es un archivo ARW"
-        case .notCompressedSony: return "No es un ARW comprimido de Sony"
-        case .truncated: return "Archivo incompleto"
+        case .notTIFF: return L("Not an ARW file", "No es un archivo ARW")
+        case .notCompressedSony: return L("Not a compressed Sony ARW", "No es un ARW comprimido de Sony")
+        case .truncated: return L("Incomplete file", "Archivo incompleto")
         }
     }
 }

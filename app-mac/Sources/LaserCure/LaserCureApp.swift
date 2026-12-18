@@ -85,8 +85,8 @@ final class Model: ObservableObject {
     func choose() {
         let p = NSOpenPanel()
         p.canChooseFiles = true; p.canChooseDirectories = true; p.allowsMultipleSelection = true
-        p.message = "Elegí fotos ARW o carpetas (se revisan también las subcarpetas)"
-        p.prompt = "Quitar manchas"
+        p.message = L("Choose ARW photos or folders (subfolders are included)", "Elegí fotos ARW o carpetas (se revisan también las subcarpetas)")
+        p.prompt = L("Remove spots", "Quitar manchas")
         if p.runModal() == .OK { start(p.urls) }
     }
 }
@@ -123,25 +123,28 @@ struct PreviewPane: View {
     @State private var loading = true
 
     var original: URL {
-        item.url.deletingLastPathComponent().appendingPathComponent(Engine.originalsFolder)
-            .appendingPathComponent(item.url.lastPathComponent)
+        let dir = item.url.deletingLastPathComponent()
+        let candidates = Engine.originalsFolderNames.map {
+            dir.appendingPathComponent($0).appendingPathComponent(item.url.lastPathComponent)
+        }
+        return candidates.first { FileManager.default.fileExists(atPath: $0.path) } ?? candidates[0]
     }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text(item.url.lastPathComponent).font(.headline)
             if loading {
-                ProgressView("Revelando…").frame(maxWidth: .infinity, maxHeight: .infinity)
+                ProgressView(L("Developing…", "Revelando…")).frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
                 if before != nil {
                     VStack(spacing: 10) {
-                        pane("Antes", before)
-                        pane("Después", after)
+                        pane(L("Before", "Antes"), before)
+                        pane(L("After", "Después"), after)
                     }
-                    Text("Zona del sensor con el daño de láser, al 100%.").font(.caption).foregroundStyle(.secondary)
+                    Text(L("Laser-damaged area of the sensor, at 100%.", "Zona del sensor con el daño de láser, al 100%.")).font(.caption).foregroundStyle(.secondary)
                 } else {
-                    pane("Corregida", after)
-                    Text("Para comparar con el antes, activá «Guardar originales».").font(.caption).foregroundStyle(.secondary)
+                    pane(L("Fixed", "Corregida"), after)
+                    Text(L("Turn on “Keep originals” to compare with the before.", "Para comparar con el antes, activá «Guardar originales».")).font(.caption).foregroundStyle(.secondary)
                 }
             }
         }
@@ -166,7 +169,7 @@ struct PreviewPane: View {
                     Image(nsImage: img).resizable().interpolation(.high).scaledToFit()
                         .clipShape(RoundedRectangle(cornerRadius: 10))
                 } else {
-                    Text("No se pudo revelar la foto").foregroundStyle(.secondary)
+                    Text(L("Couldn't develop the photo", "No se pudo revelar la foto")).foregroundStyle(.secondary)
                 }
             }
             .aspectRatio(900.0 / 560.0, contentMode: .fit)
@@ -184,10 +187,10 @@ struct DropZone: View {
         VStack(spacing: 14) {
             Image(systemName: "wand.and.sparkles").font(.system(size: 46, weight: .light))
                 .foregroundStyle(LinearGradient(colors: [.pink, .orange], startPoint: .topLeading, endPoint: .bottomTrailing))
-            Text("Arrastrá tus fotos ARW o carpetas acá").font(.title2.weight(.semibold))
-            Text("Se corrigen dentro del mismo archivo RAW. Capture One y Lightroom los siguen viendo igual.")
+            Text(L("Drop your ARW photos or folders here", "Arrastrá tus fotos ARW o carpetas acá")).font(.title2.weight(.semibold))
+            Text(L("They’re fixed inside the same RAW file. Capture One and Lightroom open them as before.", "Se corrigen dentro del mismo archivo RAW. Capture One y Lightroom los siguen viendo igual."))
                 .font(.callout).foregroundStyle(.secondary).multilineTextAlignment(.center)
-            Button("Elegir fotos o carpeta…") { model.choose() }.controlSize(.large).buttonStyle(.borderedProminent)
+            Button(L("Choose photos or folder…", "Elegir fotos o carpeta…")) { model.choose() }.controlSize(.large).buttonStyle(.borderedProminent)
         }
         .padding(30)
         .frame(maxWidth: .infinity, minHeight: 230)
@@ -245,12 +248,12 @@ struct ContentView: View {
             if let icon = NSApp.applicationIconImage { Image(nsImage: icon).resizable().frame(width: 40, height: 40) }
             VStack(alignment: .leading, spacing: 2) {
                 Text("Laser Cure").font(.title2.bold())
-                Text("Quita las manchas de láser del sensor en fotos Sony ARW").font(.callout).foregroundStyle(.secondary)
+                Text(L("Removes laser sensor damage from Sony ARW photos", "Quita las manchas de láser del sensor en fotos Sony ARW")).font(.callout).foregroundStyle(.secondary)
             }
             Spacer()
-            Toggle("Guardar originales", isOn: $model.keepOriginals)
+            Toggle(L("Keep originals", "Guardar originales"), isOn: $model.keepOriginals)
                 .toggleStyle(.switch).disabled(model.running)
-                .help("Copia cada foto original a la carpeta «\(Engine.originalsFolder)» antes de corregirla")
+                .help(L("Copies each original photo to the “\(Engine.originalsFolder)” folder before fixing it", "Copia cada foto original a la carpeta «\(Engine.originalsFolder)» antes de corregirla"))
         }
         .padding(.horizontal, 20).padding(.vertical, 14)
     }
@@ -275,12 +278,12 @@ struct ContentView: View {
         if let id = model.selection, let it = model.items.first(where: { $0.id == id }), it.outcome != nil {
             PreviewPane(item: it)
         } else if model.scanning {
-            ProgressView("Buscando fotos…").frame(maxWidth: .infinity, maxHeight: .infinity)
+            ProgressView(L("Looking for photos…", "Buscando fotos…")).frame(maxWidth: .infinity, maxHeight: .infinity)
         } else {
             VStack(spacing: 10) {
                 Image(systemName: "photo.on.rectangle.angled").font(.system(size: 38)).foregroundStyle(.secondary)
-                Text(model.running ? "Corrigiendo… elegí una foto lista para ver el antes y después"
-                                   : "Elegí una foto de la lista para ver el antes y después")
+                Text(model.running ? L("Fixing… pick a finished photo to see the before and after", "Corrigiendo… elegí una foto lista para ver el antes y después")
+                                   : L("Pick a photo from the list to see the before and after", "Elegí una foto de la lista para ver el antes y después"))
                     .foregroundStyle(.secondary).multilineTextAlignment(.center)
             }
             .padding().frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -292,16 +295,16 @@ struct ContentView: View {
             if model.running {
                 ProgressView(value: Double(model.done), total: Double(max(model.items.count, 1)))
                     .frame(maxWidth: 260)
-                Text("Foto \(model.done) de \(model.items.count)").monospacedDigit()
+                Text(L("Photo \(model.done) of \(model.items.count)", "Foto \(model.done) de \(model.items.count)")).monospacedDigit()
                 Spacer()
-                Button("Cancelar", role: .cancel) { model.cancel() }
+                Button(L("Cancel", "Cancelar"), role: .cancel) { model.cancel() }
             } else {
-                Label("\(model.fixed) corregidas", systemImage: "checkmark.circle.fill").foregroundStyle(.green)
-                if model.already > 0 { Text("\(model.already) ya estaban").foregroundStyle(.secondary) }
-                if model.other > 0 { Text("\(model.other) salteadas").foregroundStyle(.orange) }
+                Label(L("\(model.fixed) fixed", "\(model.fixed) corregidas"), systemImage: "checkmark.circle.fill").foregroundStyle(.green)
+                if model.already > 0 { Text(L("\(model.already) already fixed", "\(model.already) ya estaban")).foregroundStyle(.secondary) }
+                if model.other > 0 { Text(L("\(model.other) skipped", "\(model.other) salteadas")).foregroundStyle(.orange) }
                 Spacer()
-                Button("Corregir más…") { model.choose() }
-                Button("Listo") { model.items = [] }.buttonStyle(.borderedProminent).keyboardShortcut(.defaultAction)
+                Button(L("Fix more…", "Corregir más…")) { model.choose() }
+                Button(L("Done", "Listo")) { model.items = [] }.buttonStyle(.borderedProminent).keyboardShortcut(.defaultAction)
             }
         }
         .padding(.horizontal, 20).padding(.vertical, 12)

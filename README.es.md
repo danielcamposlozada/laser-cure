@@ -11,8 +11,8 @@
   <sub>por <a href="https://noamdan.com">noamdan.com</a></sub> &nbsp;·&nbsp; <sub><a href="README.md">Read in English</a></sub>
   <br><br>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/hero-dark.png">
-    <img src=".github/assets/hero-light.png" width="900" alt="Ventana de Laser Cure con la lista de fotos corregidas y el antes y después de la zona dañada">
+    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/hero-dark-es.png">
+    <img src=".github/assets/hero-light-es.png" width="900" alt="Ventana de Laser Cure con la lista de fotos corregidas y el antes y después de la zona dañada">
   </picture>
 </div>
 
@@ -35,6 +35,9 @@
 - **Guarda los originales** en una carpeta `Originales (con manchas)` al lado de cada foto. Se puede desactivar.
 - **No corrige dos veces.** Marca las fotos corregidas y además verifica si las manchas siguen ahí.
 - **Saltea** fotos de otras cámaras y archivos no compatibles.
+
+### En español y en inglés
+- La app usa el idioma de tu Mac.
 
 ### Corrección real, sin IA
 - El láser quemó el **filtro de color** de esos fotositos: ahora reciben luz de todos los colores y leen de 1.5 a 4 veces de más.
@@ -108,6 +111,9 @@ Sí, con «Guardar originales» activado: tus archivos intactos quedan en `Origi
 
 **¿Corrige JPG?**
 Todavía no. Trabaja sobre los datos RAW, antes del revelado, que es donde el defecto se puede medir con exactitud.
+
+**¿Está en mi idioma?**
+La app está en español y en inglés, según el idioma de tu Mac. Con la Mac en inglés, los originales se guardan en `Originals (with spots)`.
 
 **¿Arregla píxeles muertos o calientes?**
 Solo si están en el mapa de tu cámara. Laser Cure apunta al daño de láser; para píxeles calientes clásicos probá primero el mapeo de píxeles de la cámara.

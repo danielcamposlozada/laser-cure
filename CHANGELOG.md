@@ -12,3 +12,4 @@ All notable changes to this project are documented here. The format follows [Kee
 - Defect map for the author's Sony a6300 (ILCE-6300).
 - Python reference engine with calibration from your own photos (`quitar_manchas.calibrar`), map export, and a damage simulator for demos.
 - Universal binary (Apple Silicon + Intel).
+- English and Spanish interface, following the Mac's language.

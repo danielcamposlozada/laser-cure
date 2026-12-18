@@ -26,6 +26,8 @@ cat > "$APP/Contents/Info.plist" <<PLIST
 <plist version="1.0"><dict>
   <key>CFBundleName</key><string>Laser Cure</string>
   <key>CFBundleDisplayName</key><string>Laser Cure</string>
+  <key>CFBundleDevelopmentRegion</key><string>en</string>
+  <key>CFBundleLocalizations</key><array><string>en</string><string>es</string></array>
   <key>CFBundleIdentifier</key><string>com.noamdan.lasercure</string>
   <key>CFBundleExecutable</key><string>LaserCure</string>
   <key>CFBundleIconFile</key><string>AppIcon</string>
