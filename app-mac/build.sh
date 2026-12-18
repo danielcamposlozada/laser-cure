@@ -47,7 +47,7 @@ cat > "$APP/Contents/Info.plist" <<PLIST
 PLIST
 codesign --force --deep -s - "$APP"
 # dmg con acceso directo a Aplicaciones
-STAGE=$(mktemp -d); cp -R "$APP" "$STAGE/"; ln -s /Applications "$STAGE/Aplicaciones"
+STAGE=$(mktemp -d); cp -R "$APP" "$STAGE/"; ln -s /Applications "$STAGE/Applications"
 hdiutil create -volname "Laser Cure" -srcfolder "$STAGE" -ov -format UDZO dist/LaserCure.dmg >/dev/null
 rm -rf "$STAGE"
 echo "✅ dist/Laser Cure.app y dist/LaserCure.dmg ($VERSION)"
