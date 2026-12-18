@@ -4,3 +4,5 @@ __pycache__/
 *.ARW
 *.arw
 *.tmp-quitarmanchas
+app-mac/.build/
+app-mac/dist/
