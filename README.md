@@ -103,6 +103,12 @@ python3 herramientas/exportar_mapa.py <MODEL> "$HOME/Library/Application Support
 
 ## FAQ
 
+**Does it repair the sensor?**
+No. The sensor stays damaged: Laser Cure repairs the photos. New photos from that camera are fixed the same way, in seconds.
+
+**Which cameras does it work with?**
+Sony cameras that record compressed ARW. Each camera needs its own defect map (see above); the one included is for the author's a6300. Canon, Nikon, Fujifilm and other brands use other RAW formats and aren't supported yet.
+
 **Does it change my photos' colors or sharpness?**
 No. Only the damaged photosites and their 16-pixel blocks are rewritten. The rest of the file is byte-for-byte identical.
 
