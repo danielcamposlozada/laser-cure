@@ -2,13 +2,13 @@
   <img src=".github/assets/icon.png" width="128" alt="Ícono de Laser Cure">
   <h1>Laser Cure</h1>
   <p><b>Quita las manchas rosadas y rojas que un láser dejó en el sensor de tu Sony, dentro del mismo archivo RAW.</b></p>
-  <a href="https://github.com/danielcamposlozada/laser-cure/releases/latest"><img src="https://img.shields.io/github/v/release/danielcamposlozada/laser-cure?style=flat-square" alt="Última versión"></a>
-  <img src="https://img.shields.io/badge/platform-macOS-blue?style=flat-square" alt="Plataforma: macOS">
-  <img src="https://img.shields.io/badge/requires-macOS%2014%2B-orange?style=flat-square" alt="Requiere macOS 14+">
-  <img src="https://img.shields.io/badge/sin%20IA-solo%20matem%C3%A1tica-8a2be2?style=flat-square" alt="Sin IA">
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/danielcamposlozada/laser-cure?style=flat-square" alt="Licencia MIT"></a>
+  <a href="https://github.com/danielcamposlozada/laser-cure/releases/latest"><img src="https://img.shields.io/github/v/release/danielcamposlozada/laser-cure?style=flat-square&color=e8231a&labelColor=141413" alt="Última versión"></a>
+  <img src="https://img.shields.io/badge/platform-macOS-blue?style=flat-square&color=e8231a&labelColor=141413" alt="Plataforma: macOS">
+  <img src="https://img.shields.io/badge/requires-macOS%2014%2B-orange?style=flat-square&color=e8231a&labelColor=141413" alt="Requiere macOS 14+">
+  <img src="https://img.shields.io/badge/sin%20IA-solo%20matem%C3%A1tica-8a2be2?style=flat-square&color=e8231a&labelColor=141413" alt="Sin IA">
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/danielcamposlozada/laser-cure?style=flat-square&color=e8231a&labelColor=141413" alt="Licencia MIT"></a>
   <br>
-  <sub><a href="README.md">Read in English</a></sub>
+  <sub>por <a href="https://noamdan.com">noamdan.com</a></sub> &nbsp;·&nbsp; <sub><a href="README.md">Read in English</a></sub>
   <br><br>
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset=".github/assets/hero-dark.png">

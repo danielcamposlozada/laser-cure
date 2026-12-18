@@ -3,16 +3,15 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 VERSION="${VERSION:-1.0.0}"
-PY="${PYTHON:-python3}"
 swift build -c release --product LaserCure --arch arm64 --arch x86_64
 BIN="$(swift build -c release --product LaserCure --arch arm64 --arch x86_64 --show-bin-path)/LaserCure"
 APP="dist/Laser Cure.app"
 rm -rf dist && mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources/mapas"
 cp "$BIN" "$APP/Contents/MacOS/LaserCure"
 cp ../mapas/*.lcmap "$APP/Contents/Resources/mapas/"
-# ícono
+# ícono (se genera desde Recursos/icono.svg si falta el .icns)
 if [ ! -f Recursos/AppIcon.icns ]; then
-  "$PY" Recursos/hacer_icono.py /tmp/lasercure_icon.png
+  sips -s format png Recursos/icono.svg --out /tmp/lasercure_icon.png >/dev/null
   IS=/tmp/LaserCure.iconset; rm -rf $IS; mkdir $IS
   for s in 16 32 128 256 512; do
     sips -z $s $s /tmp/lasercure_icon.png --out $IS/icon_${s}x${s}.png >/dev/null

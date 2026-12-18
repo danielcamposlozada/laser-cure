@@ -301,7 +301,7 @@ struct ContentView: View {
                 if model.other > 0 { Text("\(model.other) salteadas").foregroundStyle(.orange) }
                 Spacer()
                 Button("Corregir más…") { model.choose() }
-                Button("Listo") { model.items = [] }.keyboardShortcut(.defaultAction)
+                Button("Listo") { model.items = [] }.buttonStyle(.borderedProminent).keyboardShortcut(.defaultAction)
             }
         }
         .padding(.horizontal, 20).padding(.vertical, 12)
@@ -326,6 +326,7 @@ struct LaserCureApp: App {
     var body: some Scene {
         Window("Laser Cure", id: "main") {
             ContentView()
+                .tint(Color.laserRed)
                 .onReceive(NotificationCenter.default.publisher(for: .openFiles)) { _ in openPending() }
                 .onAppear { openPending() }
         }
@@ -337,4 +338,9 @@ struct LaserCureApp: App {
         let urls = delegate.pending; delegate.pending = []
         NotificationCenter.default.post(name: .init("LaserCureStart"), object: urls)
     }
+}
+
+extension Color {
+    /// Rojo de la marca (mismo sistema que noamdan.com, con rojo en lugar de cobalto).
+    static let laserRed = Color(red: 0.91, green: 0.137, blue: 0.10)
 }

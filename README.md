@@ -2,13 +2,13 @@
   <img src=".github/assets/icon.png" width="128" alt="Laser Cure icon">
   <h1>Laser Cure</h1>
   <p><b>Removes the pink and red spots a laser burned into your Sony sensor, inside the original RAW file.</b></p>
-  <a href="https://github.com/danielcamposlozada/laser-cure/releases/latest"><img src="https://img.shields.io/github/v/release/danielcamposlozada/laser-cure?style=flat-square" alt="Latest release"></a>
-  <img src="https://img.shields.io/badge/platform-macOS-blue?style=flat-square" alt="Platform: macOS">
-  <img src="https://img.shields.io/badge/requires-macOS%2014%2B-orange?style=flat-square" alt="Requires macOS 14+">
-  <img src="https://img.shields.io/badge/no%20AI-just%20math-8a2be2?style=flat-square" alt="No AI">
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/danielcamposlozada/laser-cure?style=flat-square" alt="License: MIT"></a>
+  <a href="https://github.com/danielcamposlozada/laser-cure/releases/latest"><img src="https://img.shields.io/github/v/release/danielcamposlozada/laser-cure?style=flat-square&color=e8231a&labelColor=141413" alt="Latest release"></a>
+  <img src="https://img.shields.io/badge/platform-macOS-blue?style=flat-square&color=e8231a&labelColor=141413" alt="Platform: macOS">
+  <img src="https://img.shields.io/badge/requires-macOS%2014%2B-orange?style=flat-square&color=e8231a&labelColor=141413" alt="Requires macOS 14+">
+  <img src="https://img.shields.io/badge/no%20AI-just%20math-8a2be2?style=flat-square&color=e8231a&labelColor=141413" alt="No AI">
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/danielcamposlozada/laser-cure?style=flat-square&color=e8231a&labelColor=141413" alt="License: MIT"></a>
   <br>
-  <sub><a href="README.es.md">Leer en español</a></sub>
+  <sub>by <a href="https://noamdan.com">noamdan.com</a></sub> &nbsp;·&nbsp; <sub><a href="README.es.md">Leer en español</a></sub>
   <br><br>
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset=".github/assets/hero-dark.png">
