@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/) and versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.0.1] - 2026-12-18
+
+### Changed
+- New icon: a camera viewfinder with the laser's dotted line fading away.
+- The disk image links to Applications (was "Aplicaciones").
+
 ## [1.0.0] - 2026-12-17
 
 ### Added

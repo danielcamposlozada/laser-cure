@@ -2,7 +2,7 @@
 # Arma "Laser Cure.app" y "LaserCure.dmg" en app-mac/dist/
 set -euo pipefail
 cd "$(dirname "$0")"
-VERSION="${VERSION:-1.0.0}"
+VERSION="${VERSION:-1.0.1}"
 swift build -c release --product LaserCure --arch arm64 --arch x86_64
 BIN="$(swift build -c release --product LaserCure --arch arm64 --arch x86_64 --show-bin-path)/LaserCure"
 APP="dist/Laser Cure.app"
